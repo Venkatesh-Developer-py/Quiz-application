@@ -3,654 +3,1008 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐦‍🔥</text></svg>">
-  <title>QuizPro 🧠 | Play & Learn</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+  <title>QuizPro 🧠 | Professional Quiz App</title>
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
-      --color-background-primary: #ffffff;
-      --color-background-secondary: #f4f4f2;
-      --color-background-tertiary: #eeece8;
-      --color-text-primary: #1a1a18;
-      --color-text-secondary: #6b6b67;
-      --color-text-tertiary: #9b9b96;
-      --color-border-tertiary: rgba(0,0,0,0.12);
-      --color-border-secondary: rgba(0,0,0,0.22);
-      --border-radius-md: 8px;
-      --border-radius-lg: 12px;
-      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --error-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f1f5f9;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-muted: #94a3b8;
+      --border-light: rgba(0,0,0,0.08);
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --color-background-primary: #1e1e1c;
-        --color-background-secondary: #282825;
-        --color-background-tertiary: #141412;
-        --color-text-primary: #f0ede8;
-        --color-text-secondary: #9b9b96;
-        --color-text-tertiary: #6b6b67;
-        --color-border-tertiary: rgba(255,255,255,0.1);
-        --color-border-secondary: rgba(255,255,255,0.18);
-      }
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-light: rgba(255,255,255,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: var(--font-sans);
-      background: var(--color-background-tertiary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 16px 40px;
+      padding: 1.5rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      transition: var(--transition);
     }
-/* Instructions Marquee - SLOWER & SMOOTH */
-#qa-instructions-marquee {
-  width: 100%;
-  max-width: 600px;
-  background: linear-gradient(135deg, #534AB7, #3F3A9F);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 10px 20px;
-  border-radius: var(--border-radius-lg);
-  margin-bottom: 16px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(83, 74, 183, 0.3);
-}
 
-#qa-marquee-text {
-  display: inline-block;
-  white-space: nowrap;
-  animation: marquee 25s linear infinite; /* Slower: 25s instead of 15s */
-  padding-left: 100%; /* Start position */
-  padding-right: 100%; /* Extra space for smooth loop */
-}
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      padding-bottom: 2rem;
+    }
 
-@keyframes marquee {
-  0% { 
-    transform: translateX(0%); 
-  }
-  100% { 
-    transform: translateX(-100%); 
-  }
-}
-
-    #qa-header {
-      width: 100%;
-      max-width: 600px;
+    /* Header */
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 2.5rem;
+      gap: 1.5rem;
+      padding: 0 0.5rem;
     }
 
-    .qa-logo {
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--color-text-primary);
+    .logo {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
     }
 
-    .qa-logo-icon {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: #534AB7;
-      display: flex; align-items: center; justify-content: center;
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      flex-shrink: 0;
     }
 
-    .qa-logo-icon svg { width: 16px; height: 16px; }
-
-    #qa-score-badge {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-      background: var(--color-background-secondary);
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: 20px;
-      padding: 5px 14px;
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
     }
 
-    #qa-card {
-      background: var(--color-background-primary);
-      border: 0.5px solid var(--color-border-tertiary);
-      border-radius: var(--border-radius-lg);
-      width: 100%;
-      max-width: 600px;
+    .score-badge {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 25px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    
+    .marquee {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 2.5rem;
       overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
     }
 
-    #qa-top-bar { padding: 16px 20px 0; }
+    .marquee-content {
+      display: inline-block;
+      white-space: nowrap;
+      animation: scroll 30s linear infinite;
+    }
 
-    #qa-meta {
+    .marquee:hover .marquee-content {
+      animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Main Card */
+    .quiz-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2rem;
+    }
+
+    .top-bar {
+      padding: 2rem 2rem 1rem;
+    }
+
+    .meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
     }
 
-    #qa-qno {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-text-tertiary);
-      letter-spacing: 0.04em;
+    .question-info {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--bg-tertiary);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
     }
 
-    #qa-timer-arc {
+    .timer {
       position: relative;
-      width: 36px; height: 36px;
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
     }
 
-    #qa-timer-arc svg { position: absolute; top: 0; left: 0; }
+    .timer-circle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-    #qa-timer-num {
+    .timer-circle svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .timer-circle circle {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .timer-bg {
+      stroke: var(--bg-tertiary);
+    }
+
+    .timer-fill {
+      stroke: #667eea;
+      stroke-dasharray: 135;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear, stroke 0.3s;
+    }
+
+    .timer-number {
       position: absolute;
       inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--color-text-primary);
-    }
-
-    #qa-progress-bar {
-      height: 3px;
-      background: var(--color-background-secondary);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 0;
-    }
-
-    #qa-progress-fill {
-      height: 100%;
-      background: #534AB7;
-      border-radius: 4px;
-      transition: width 0.4s ease;
-      width: 0%;
-    }
-
-    #qa-body { padding: 20px 20px 24px; }
-
-    #qa-question {
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--color-text-primary);
-      line-height: 1.5;
-      margin-bottom: 20px;
-      min-height: 52px;
-    }
-
-    #qa-options { display: grid; gap: 8px; }
-
-    .qa-opt {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 16px;
-      border: 0.5px solid var(--color-border-secondary);
-      border-radius: var(--border-radius-md);
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--bg-tertiary);
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-gradient);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.6s ease;
+    }
+
+    .question-body {
+      padding: 2.5rem 2rem 2rem;
+    }
+
+    .question {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      min-height: 4rem;
+      color: var(--text-primary);
+    }
+
+    .category {
+      display: inline-flex;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
       cursor: pointer;
-      background: var(--color-background-primary);
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      text-align: left;
-      width: 100%;
-      font-family: var(--font-sans);
+      background: transparent;
+      transition: var(--transition);
       position: relative;
       overflow: hidden;
+      font-family: inherit;
+      text-align: left;
     }
 
-    /* Improved hover effect - smoother and more subtle */
-    .qa-opt:hover:not(.qa-locked):not(.qa-correct):not(.qa-wrong):not(.qa-reveal) {
-      border-color: #534AB7;
-      background: rgba(83, 74, 183, 0.08);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(83, 74, 183, 0.15);
+    .option:hover:not(.locked):not(.correct):not(.wrong):not(.revealed) {
+      border-color: #667eea;
+      background: rgba(102, 126, 234, 0.08);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
     }
 
-    /* Hover letter animation */
-    .qa-opt:hover:not(.qa-locked):not(.qa-correct):not(.qa-wrong):not(.qa-reveal) .qa-opt-letter {
-      background: rgba(83, 74, 183, 0.15);
-      color: #534AB7;
-      transform: scale(1.05);
-    }
-
-    .qa-opt-letter {
-      width: 26px; height: 26px;
-      border-radius: 8px;
-      background: var(--color-background-secondary);
-      border: 0.5px solid var(--color-border-tertiary);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--color-text-secondary);
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-secondary);
       flex-shrink: 0;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 0.125rem;
+      transition: var(--transition);
     }
 
-    .qa-opt-text {
-      font-size: 14px;
-      color: var(--color-text-primary);
-      line-height: 1.4;
-      transition: color 0.2s ease;
+    .option-text {
+      font-size: 1rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+      flex: 1;
     }
 
-    /* Correct answer states */
-    .qa-opt.qa-correct { 
-      border-color: #3B6D11; 
-      background: rgba(99, 153, 34, 0.15);
-      box-shadow: 0 4px 16px rgba(99, 153, 34, 0.25);
+  
+    .option.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.25);
     }
-    .qa-opt.qa-correct .qa-opt-letter { 
-      background: linear-gradient(135deg, #639922, #4CAF50);
-      color: #fff; 
+
+    .option.correct .option-letter {
+      background: var(--success-gradient);
+      color: white;
       border-color: transparent;
-      box-shadow: 0 2px 8px rgba(99, 153, 34, 0.4);
-    }
-    .qa-opt.qa-correct .qa-opt-text { 
-      color: #3B6D11; 
-      font-weight: 500; 
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+      transform: scale(1.1);
     }
 
-    /* Wrong answer states */
-    .qa-opt.qa-wrong { 
-      border-color: #A32D2D; 
-      background: rgba(226, 75, 74, 0.12);
-      box-shadow: 0 4px 16px rgba(226, 75, 74, 0.2);
-      animation: shake 0.5s ease-in-out;
+    .option.correct .option-text {
+      color: #059669;
+      font-weight: 700;
     }
+
+    .option.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+      animation: shake 0.5s ease-in-out;
+      box-shadow: 0 8px 25px rgba(239, 68, 68, 0.25);
+    }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-4px); }
       75% { transform: translateX(4px); }
     }
-    .qa-opt.qa-wrong .qa-opt-letter { 
-      background: linear-gradient(135deg, #E24B4A, #F44336);
-      color: #fff; 
+
+    .option.wrong .option-letter {
+      background: linear-gradient(135deg, #ef4444, #f87171);
+      color: white;
       border-color: transparent;
-      box-shadow: 0 2px 8px rgba(226, 75, 74, 0.4);
-    }
-    .qa-opt.qa-wrong .qa-opt-text { 
-      color: #A32D2D; 
-      font-weight: 500; 
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      animation: shake 0.5s ease-in-out;
     }
 
-    /* Reveal correct answer */
-    .qa-opt.qa-reveal { 
-      border-color: #3B6D11; 
-      background: rgba(99, 153, 34, 0.12);
-      box-shadow: 0 2px 12px rgba(99, 153, 34, 0.2);
-    }
-    .qa-opt.qa-reveal .qa-opt-letter { 
-      background: linear-gradient(135deg, #639922, #4CAF50);
-      color: #fff; 
-      border-color: transparent;
-      box-shadow: 0 2px 8px rgba(99, 153, 34, 0.4);
-    }
-    .qa-opt.qa-reveal .qa-opt-text { 
-      color: #3B6D11; 
-      font-weight: 500; 
+    .option.wrong .option-text {
+      color: #dc2626;
+      font-weight: 700;
     }
 
-    /* Locked/dimmed states */
-    .qa-opt.qa-locked {
+    .option.revealed {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .option.revealed .option-letter {
+      background: var(--success-gradient);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .option.revealed .option-text {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .option.locked {
       cursor: default;
       pointer-events: none;
     }
-    
-    .qa-opt.qa-dim { 
-      opacity: 0.5; 
-      cursor: default;
-      background: var(--color-background-secondary);
-    }
 
-    #qa-feedback {
-      margin-top: 14px;
-      min-height: 22px;
-      font-size: 13px;
-      color: var(--color-text-secondary);
+    .feedback {
+      margin-top: 1.5rem;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
       text-align: center;
-    }
-
-    #qa-result-screen {
-      display: none;
-      padding: 32px 24px 28px;
-      text-align: center;
-    }
-
-    .qa-result-icon {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px;
-    }
-
-    #qa-result-title {
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--color-text-primary);
-      margin-bottom: 6px;
-    }
-
-    #qa-result-sub {
-      font-size: 14px;
-      color: var(--color-text-secondary);
-      margin-bottom: 24px;
-    }
-
-    #qa-stat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .qa-stat {
-      background: var(--color-background-secondary);
-      border-radius: var(--border-radius-md);
-      padding: 14px 8px;
-    }
-
-    .qa-stat-val {
-      font-size: 22px;
-      font-weight: 500;
-      color: var(--color-text-primary);
-      margin-bottom: 2px;
-    }
-
-    .qa-stat-label {
-      font-size: 11px;
-      color: var(--color-text-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    #qa-restart-btn {
-      background: linear-gradient(135deg, #534AB7, #3F3A9F);
-      color: #fff;
-      border: none;
-      border-radius: var(--border-radius-md);
-      padding: 13px 32px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 4px 12px rgba(83, 74, 183, 0.3);
-    }
-
-    #qa-restart-btn:hover { 
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(83, 74, 183, 0.4);
-    }
-
-    .qa-cat-pill {
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 20px;
-      font-weight: 500;
-    }
-
-    .qa-streak-bar {
+      min-height: 2rem;
       display: flex;
-      gap: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback.success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+      border: 2px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .feedback.error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #dc2626;
+      border: 2px solid rgba(239, 68, 68, 0.3);
+    }
+
+    
+    .results {
+      display: none;
+      padding: 4rem 2.5rem;
+      text-align: center;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .result-icon {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .result-excellent { background: var(--success-gradient); color: white; }
+    .result-good { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: white; }
+    .result-poor { background: var(--error-gradient); color: white; }
+
+    .result-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .result-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 3rem;
+      font-weight: 600;
+    }
+
+    .streak {
+      display: flex;
+      gap: 0.75rem;
       justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 3rem;
+      padding: 1.5rem;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-lg);
     }
 
-    .qa-streak-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--color-background-secondary);
-      border: 0.5px solid var(--color-border-tertiary);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    .streak-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-light);
+      transition: var(--transition);
     }
 
-    .qa-streak-dot.hit { 
-      background: linear-gradient(135deg, #639922, #4CAF50); 
+    .streak-dot.correct {
+      background: var(--success-gradient);
       border-color: transparent;
-      transform: scale(1.2);
-      box-shadow: 0 2px 6px rgba(99, 153, 34, 0.4);
+      transform: scale(1.4);
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.5);
     }
-    .qa-streak-dot.miss { 
-      background: linear-gradient(135deg, #E24B4A, #F44336); 
+
+    .streak-dot.wrong {
+      background: linear-gradient(135deg, #ef4444, #f87171);
       border-color: transparent;
-      animation: pulse 1s infinite;
+      animation: pulse 1.5s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.1); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 0.8; }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat {
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .restart-btn {
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 3rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .restart-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: var(--bg-tertiary);
+      border: 2px solid var(--border-light);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-gradient);
+      border-color: transparent;
+      transform: scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 1rem; }
+      .header { 
+        flex-direction: column; 
+        align-items: stretch; 
+        text-align: center; 
+        gap: 1.5rem;
+        padding: 0;
+      }
+      
+      .header-controls {
+        justify-content: center;
+      }
+      
+      .question { font-size: 1.2rem; }
+      .question-body { padding: 2rem 1.5rem; }
+      .top-bar { padding: 1.75rem 1.5rem 1rem; }
+      .container { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .question { font-size: 1.1rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    button:focus-visible {
+      outline: 3px solid #667eea;
+      outline-offset: 2px;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .option:hover {
+        border-color: var(--border-light);
+        background: transparent;
+        transform: none;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- Instructions Marquee Added Here -->
-  <div id="qa-instructions-marquee">
-    <div id="qa-marquee-text">
-      🎯 Answer quickly within 10 seconds | ✅ Select the correct option A-D | 🧠 Track your score & accuracy | 🔥 Beat your high score | 📱 Works perfectly on all devices | 🎉 Perfect score unlocks special badge!
-    </div>
-  </div>
-
-  <div id="qa-header">
-    <div class="qa-logo">
-      <div class="qa-logo-icon">
-        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="8" cy="6" r="3" stroke="#fff" stroke-width="1.5"/>
-          <path d="M8 9v4M6 13h4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+  <div class="container">
+    <div class="marquee">
+      <div class="marquee-content">
+        🎯 Answer within 10s | ✅ Choose A-D | 🧠 Track score & streak | 🔥 Beat your best | 📱 Perfect on all devices | 🎉 100% unlocks PRO badge!
       </div>
-      Quiz
     </div>
-    <div id="qa-score-badge">Score: 0</div>
-  </div>
-
-  <div id="qa-card">
-    <div id="qa-top-bar">
-      <div id="qa-meta">
-        <span id="qa-qno">Question 1 of 23</span>
-        <div id="qa-timer-arc">
-          <svg width="36" height="36" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="none" stroke="var(--color-background-secondary)" stroke-width="2.5"/>
-            <circle id="qa-arc" cx="18" cy="18" r="15" fill="none" stroke="#534AB7" stroke-width="2.5"
-              stroke-dasharray="94.2" stroke-dashoffset="0" stroke-linecap="round"
-              transform="rotate(-90 18 18)" style="transition: stroke-dashoffset 0.9s linear, stroke 0.3s;"/>
-          </svg>
-          <div id="qa-timer-num">10</div>
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">🧠</div>
+        QuizPro
+      </div>
+      <div class="header-controls">
+        <span class="score-badge" id="scoreBadge">Score: 0</span>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+    <div class="quiz-card">
+      <div class="top-bar">
+        <div class="meta">
+          <span class="question-info" id="questionInfo">Question 1 of 25</span>
+          <div class="timer" id="timer" role="timer" aria-live="polite">
+            <div class="timer-circle">
+              <svg viewBox="0 0 52 52">
+                <circle class="timer-bg" cx="26" cy="26" r="23"></circle>
+                <circle class="timer-fill" id="timerFill" cx="26" cy="26" r="23"></circle>
+              </svg>
+            </div>
+            <div class="timer-number" id="timerNum" aria-label="Time remaining">10</div>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
         </div>
       </div>
-      <div id="qa-progress-bar"><div id="qa-progress-fill"></div></div>
-    </div>
-    <div id="qa-body">
-      <div id="qa-question">Loading...</div>
-      <div id="qa-options"></div>
-      <div id="qa-feedback"></div>
-    </div>
-    <div id="qa-result-screen">
-      <div class="qa-result-icon" id="qa-res-icon"></div>
-      <div id="qa-result-title"></div>
-      <div id="qa-result-sub"></div>
-      <div class="qa-streak-bar" id="qa-streak-bar"></div>
-      <div id="qa-stat-grid"></div>
-      <button id="qa-restart-btn" onclick="restartQuiz()">Play again</button>
+      
+      <div class="question-body">
+        <span class="category" id="category"></span>
+        <div class="question" id="question" role="question">Loading question...</div>
+        <div class="options" id="options" role="radiogroup" aria-labelledby="question"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+      </div>
+
+      <div class="results" id="results" role="region" aria-label="Quiz results">
+        <div class="result-icon" id="resultIcon" aria-hidden="true"></div>
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-subtitle" id="resultSubtitle"></div>
+        <div class="streak" id="streak" aria-label="Answer streak"></div>
+        <div class="stats-grid" id="statsGrid" role="group" aria-label="Statistics"></div>
+        <button class="restart-btn" onclick="restartQuiz()" aria-label="Restart quiz">🌀 Play Again</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const quiz = [
-      { q:"Capital of India?", opts:["Mumbai","Delhi","Chennai","Kolkata"], a:"Delhi", cat:"Geography" },
-      { q:"Who is the CEO of Tesla?", opts:["Jeff Bezos","Elon Musk","Bill Gates","Mark Zuckerberg"], a:"Elon Musk", cat:"Tech" },
-      { q:"What is the capital of France?", opts:["Berlin","Rome","Madrid","Paris"], a:"Paris", cat:"Geography" },
-      { q:"2 + 2 = ?", opts:["3","4","5","6"], a:"4", cat:"Math" },
-      { q:"HTML stands for?", opts:["Hyper Text Markup Language","High Text Machine Language","Home Tool Markup Language","Hyperlinks Text Management"], a:"Hyper Text Markup Language", cat:"Tech" },
-      { q:"Which planet is known as the Red Planet?", opts:["Earth","Mars","Jupiter","Venus"], a:"Mars", cat:"Science" },
-      { q:"Who wrote the Indian national anthem?", opts:["Subhas Chandra Bose","Bhagat Singh","Rabindranath Tagore","Lal Bahadur Shastri"], a:"Rabindranath Tagore", cat:"History" },
-      { q:"Which is the largest ocean on Earth?", opts:["Atlantic Ocean","Indian Ocean","Arctic Ocean","Pacific Ocean"], a:"Pacific Ocean", cat:"Geography" },
-      { q:"How many colors are there in a rainbow?", opts:["5","6","7","8"], a:"7", cat:"Science" },
-      { q:"Which gas do plants absorb for photosynthesis?", opts:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"], a:"Carbon dioxide", cat:"Science" },
-      { q:"Which is the tallest mountain in the world?", opts:["K2","Kangchenjunga","Mount Everest","Nanda Devi"], a:"Mount Everest", cat:"Geography" },
-      { q:"Which country is known as the Land of the Rising Sun?", opts:["China","South Korea","Japan","Thailand"], a:"Japan", cat:"Geography" },
-      { q:"Which vitamin is produced when exposed to sunlight?", opts:["Vitamin A","Vitamin B12","Vitamin C","Vitamin D"], a:"Vitamin D", cat:"Science" },
-      { q:"Which gas makes up most of Earth's atmosphere?", opts:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], a:"Nitrogen", cat:"Science" },
-      { q:"Which animal is known as the 'Ship of the Desert'?", opts:["Horse","Elephant","Camel","Zebra"], a:"Camel", cat:"General" },
-      { q:"Which planet is closest to the Sun?", opts:["Venus","Earth","Mercury","Mars"], a:"Mercury", cat:"Science" },
-      { q:"Which is the largest planet in our solar system?", opts:["Earth","Saturn","Neptune","Jupiter"], a:"Jupiter", cat:"Science" },
-      { q:"Which is the smallest continent by area?", opts:["Africa","Europe","Australia","Antarctica"], a:"Australia", cat:"Geography" },
-      { q:"Which metal is liquid at room temperature?", opts:["Iron","Gold","Mercury","Silver"], a:"Mercury", cat:"Science" },
-      { q:"Which is the longest river in the world?", opts:["Amazon River","Yangtze River","Ganges River","Nile River"], a:"Nile River", cat:"Geography" },
-      { q:"Which organ pumps blood throughout the body?", opts:["Lungs","Brain","Heart","Liver"], a:"Heart", cat:"Science" },
-      { q:"Which of these is a programming language?", opts:["HTML","CSS","JavaScript","W3C"], a:"JavaScript", cat:"Tech" },
-      { q:"Which is the capital of France?", opts:["Berlin","Rome","Madrid","Paris"], a:"Paris", cat:"Geography" },
-      { q:"Which of these is a fruit?", opts:["Potato","Carrot","Tomato","Cucumber"], a:"Tomato", cat:"General" },
-      { q:"Which of these is a primary color of light?", opts:["Yellow","Green","Brown","Purple"], a:"Green", cat:"Science" }
+    const quizData = [
+      { question: "What is the capital of India?", options: ["Mumbai", "Delhi", "Chennai", "Kolkata"], answer: "Delhi", category: "Geography" },
+      { question: "Who is the CEO of Tesla?", options: ["Jeff Bezos", "Elon Musk", "Bill Gates", "Mark Zuckerberg"], answer: "Elon Musk", category: "Tech" },
+      { question: "What is the capital of France?", options: ["Berlin", "Rome", "Madrid", "Paris"], answer: "Paris", category: "Geography" },
+      { question: "What does 2 + 2 equal?", options: ["3", "4", "5", "6"], answer: "4", category: "Math" },
+      { question: "HTML stands for?", options: ["Hyper Text Markup Language", "High Text Machine Language", "Home Tool Markup Language", "Hyperlinks Text Management"], answer: "Hyper Text Markup Language", category: "Tech" },
+      { question: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Jupiter", "Venus"], answer: "Mars", category: "Science" },
+      { question: "Who wrote the Indian national anthem?", options: ["Subhas Chandra Bose", "Bhagat Singh", "Rabindranath Tagore", "Lal Bahadur Shastri"], answer: "Rabindranath Tagore", category: "History" },
+      { question: "Which is the largest ocean on Earth?", options: ["Atlantic Ocean", "Indian Ocean", "Arctic Ocean", "Pacific Ocean"], answer: "Pacific Ocean", category: "Geography" },
+      { question: "How many colors are in a rainbow?", options: ["5", "6", "7", "8"], answer: "7", category: "Science" },
+      { question: "Which gas do plants absorb during photosynthesis?", options: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: "Carbon dioxide", category: "Science" },
+      { question: "Which is the tallest mountain in the world?", options: ["K2", "Kangchenjunga", "Mount Everest", "Nanda Devi"], answer: "Mount Everest", category: "Geography" },
+      { question: "Which country is known as Land of the Rising Sun?", options: ["China", "South Korea", "Japan", "Thailand"], answer: "Japan", category: "Geography" },
+      { question: "Which vitamin is produced by sunlight exposure?", options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], answer: "Vitamin D", category: "Science" },
+      { question: "Which gas makes up most of Earth's atmosphere?", options: ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], answer: "Nitrogen", category: "Science" },
+      { question: "Which animal is called the 'Ship of the Desert'?", options: ["Horse", "Elephant", "Camel", "Zebra"], answer: "Camel", category: "General" },
+      { question: "Which planet is closest to the Sun?", options: ["Venus", "Earth", "Mercury", "Mars"], answer: "Mercury", category: "Science" },
+      { question: "Which is the largest planet in our solar system?", options: ["Earth", "Saturn", "Neptune", "Jupiter"], answer: "Jupiter", category: "Science" },
+      { question: "Which is the smallest continent by area?", options: ["Africa", "Europe", "Australia", "Antarctica"], answer: "Australia", category: "Geography" },
+      { question: "Which metal is liquid at room temperature?", options: ["Iron", "Gold", "Mercury", "Silver"], answer: "Mercury", category: "Science" },
+      { question: "Which is the longest river in the world?", options: ["Amazon River", "Yangtze River", "Ganges River", "Nile River"], answer: "Nile River", category: "Geography" },
+      { question: "Which organ pumps blood throughout the body?", options: ["Lungs", "Brain", "Heart", "Liver"], answer: "Heart", category: "Science" },
+      { question: "Which of these is a programming language?", options: ["HTML", "CSS", "JavaScript", "W3C"], answer: "JavaScript", category: "Tech" },
+      { question: "Which of these is botanically a fruit?", options: ["Potato", "Carrot", "Tomato", "Cucumber"], answer: "Tomato", category: "Science" },
+      { question: "Which is a primary color of light?", options: ["Yellow", "Green", "Brown", "Purple"], answer: "Green", category: "Science" },
+      { question: "What is the chemical symbol for gold?", options: ["Go", "Au", "Gd", "Ag"], answer: "Au", category: "Science" }
     ];
 
-    const LETTERS = ['A','B','C','D'];
-    const CAT_COLORS = {
-      Geography:'background:#B5D4F4;color:#0C447C',
-      Science:'background:#C0DD97;color:#27500A',
-      Tech:'background:#CECBF6;color:#3C3489',
-      Math:'background:#FAC775;color:#633806',
-      History:'background:#F5C4B3;color:#712B13',
-      General:'background:#D3D1C7;color:#444441'
+    if (!sessionStorage.getItem("tabActive")) {
+  localStorage.removeItem("quizProState");
+}
+
+sessionStorage.setItem("tabActive", "true");
+
+    let currentQuestion = 0;
+    let score = 0;
+    let timeLeft = 10;
+    let timerInterval = null;
+    let isLocked = false;
+    let answersHistory = [];
+    let isResuming = false;
+
+    const elements = {
+      questionInfo: document.getElementById('questionInfo'),
+      question: document.getElementById('question'),
+      category: document.getElementById('category'),
+      options: document.getElementById('options'),
+      feedback: document.getElementById('feedback'),
+      scoreBadge: document.getElementById('scoreBadge'),
+      timerNum: document.getElementById('timerNum'),
+      timerFill: document.getElementById('timerFill'),
+      progressFill: document.getElementById('progressFill'),
+      results: document.getElementById('results')
     };
 
-    let current=0, score=0, timer=null, timeLeft=10, locked=false, history=[];
+    const themeToggle = document.getElementById('themeToggle');
 
-    function getEl(id){ return document.getElementById(id); }
+    function loadTheme() {
+      const savedTheme = localStorage.getItem("quizTheme");
+      if (savedTheme === "dark") {
+        document.body.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "☀️";
+      } else {
+        themeToggle.textContent = "🌙";
+      }
+    }
 
-    function startTimer(){
-      clearInterval(timer);
-      timeLeft=10;
+    themeToggle.addEventListener('click', () => {
+      const current = document.body.getAttribute('data-theme');
+      if (current === 'dark') {
+        document.body.removeAttribute('data-theme');
+        localStorage.setItem("quizTheme", "light");
+        themeToggle.textContent = "🌙";
+      } else {
+        document.body.setAttribute('data-theme', 'dark');
+        localStorage.setItem("quizTheme", "dark");
+        themeToggle.textContent = "☀️";
+      }
+    });
+
+    function loadGameState() {
+      const saved = localStorage.getItem('quizProState');
+      if (saved) {
+        const state = JSON.parse(saved);
+
+        currentQuestion = state.currentQuestion || 0;
+        score = state.score || 0;
+        answersHistory = state.answersHistory || [];
+
+        if (currentQuestion >= quizData.length) {
+          localStorage.removeItem('quizProState');
+          currentQuestion = 0;
+          score = 0;
+          answersHistory = [];
+        }
+
+        if (state.timeLeft !== undefined) {
+          timeLeft = state.timeLeft;
+          isResuming = true;
+        }
+      }
+    }
+
+    function saveGameState() {
+      localStorage.setItem('quizProState', JSON.stringify({
+        currentQuestion,
+        score,
+        answersHistory,
+        timeLeft
+      }));
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
       updateTimerUI();
-      timer=setInterval(()=>{
+
+      timerInterval = setInterval(() => {
         timeLeft--;
         updateTimerUI();
-        if(timeLeft<=0){ clearInterval(timer); if(!locked) timeUp(); }
-      },1000);
+        saveGameState();
+
+        if (timeLeft <= 0 && !isLocked) {
+          clearInterval(timerInterval);
+          timeUp();
+        }
+      }, 1000);
     }
 
-    function updateTimerUI(){
-      getEl('qa-timer-num').textContent=timeLeft;
-      const circ=94.2;
-      const offset=circ-(circ*(timeLeft/10));
-      const arc=getEl('qa-arc');
-      arc.style.strokeDashoffset=offset;
-      arc.style.stroke = timeLeft<=3 ? '#E24B4A' : '#534AB7';
+    function updateTimerUI() {
+      elements.timerNum.textContent = timeLeft;
+      elements.timerNum.setAttribute('aria-label', `Time remaining: ${timeLeft}s`);
+      const circumference = 135; // Updated for new timer size
+      const offset = circumference - (circumference * (timeLeft / 10));
+      elements.timerFill.style.strokeDashoffset = offset;
+
+      if (timeLeft <= 3) {
+        elements.timerFill.style.stroke = "#ef4444";
+      } else {
+        elements.timerFill.style.stroke = "#667eea";
+      }
     }
 
-    function loadQuestion(){
-      clearInterval(timer);
-      locked=false;
-      if(current>=quiz.length){ showResult(); return; }
-      const q=quiz[current];
-      getEl('qa-qno').textContent='Question '+(current+1)+' of '+quiz.length;
-      getEl('qa-progress-fill').style.width=((current/quiz.length)*100)+'%';
-      getEl('qa-question').textContent=q.q;
-      getEl('qa-feedback').textContent='';
-      getEl('qa-score-badge').textContent='Score: '+score;
-      const catStyle=CAT_COLORS[q.cat]||'background:#D3D1C7;color:#444441';
-      let html='';
-      q.opts.forEach((opt,i)=>{
-        html+=`<button class="qa-opt" onclick="checkAnswer(${i},this)">
-          <span class="qa-opt-letter">${LETTERS[i]}</span>
-          <span class="qa-opt-text">${opt}</span>
-        </button>`;
+    function loadQuestion() {
+      if (currentQuestion >= quizData.length) {
+        showResults();
+        return;
+      }
+
+      isLocked = false;
+
+      if (!isResuming) timeLeft = 10;
+      const q = quizData[currentQuestion];
+
+      elements.questionInfo.textContent = `Question ${currentQuestion + 1} of ${quizData.length}`;
+      elements.progressFill.style.width = `${((currentQuestion) / quizData.length) * 100}%`;
+      elements.progressFill.setAttribute('aria-valuenow', Math.round(((currentQuestion) / quizData.length) * 100));
+      elements.question.textContent = q.question;
+      elements.category.textContent = q.category;
+      elements.scoreBadge.textContent = `Score: ${score}`;
+      elements.feedback.textContent = isResuming ? "Resumed ⏱️" : "";
+
+      isResuming = false;
+
+      let html = '';
+      q.options.forEach((opt, i) => {
+        html += `
+          <button class="option" onclick="selectAnswer(${i}, this)" role="radio" tabindex="0" aria-checked="false" aria-label="Option ${String.fromCharCode(65+i)}">
+            <span class="option-letter" aria-hidden="true">${String.fromCharCode(65+i)}</span>
+            <span class="option-text">${opt}</span>
+          </button>
+        `;
       });
-      getEl('qa-options').innerHTML=`<div style="margin-bottom:12px"><span class="qa-cat-pill" style="${catStyle}">${q.cat}</span></div>`+html;
+
+      elements.options.innerHTML = html;
+
       startTimer();
+      saveGameState();
     }
 
-    function checkAnswer(idx, btn){
-      if(locked) return;
-      locked=true;
-      clearInterval(timer);
-      const q=quiz[current];
-      const correct=q.opts[idx]===q.a;
-      const allBtns=document.querySelectorAll('.qa-opt');
-      allBtns.forEach(b=>b.classList.add('qa-locked'));
-      if(correct){
-        btn.classList.add('qa-correct');
+    function selectAnswer(index, btn) {
+      if (isLocked) return;
+
+      isLocked = true;
+      clearInterval(timerInterval);
+
+      const q = quizData[currentQuestion];
+      const correct = q.options[index] === q.answer;
+
+      const allBtns = document.querySelectorAll('.option');
+      allBtns.forEach(b => {
+        b.classList.add('locked');
+        b.setAttribute('tabindex', '-1');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.setAttribute('aria-checked', 'true');
+
+      if (correct) {
+        btn.classList.add('correct');
         score++;
-        history.push(true);
-        getEl('qa-feedback').innerHTML='<span style="color:#3B6D11;font-weight:500">Correct!</span>';
+        answersHistory.push(true);
+        elements.feedback.textContent = "✅ Correct!";
+        elements.feedback.className = 'feedback success';
       } else {
-        btn.classList.add('qa-wrong');
-        history.push(false);
-        getEl('qa-feedback').innerHTML='<span style="color:#A32D2D;font-weight:500">Wrong.</span> <span style="color:var(--color-text-secondary)">Correct: '+q.a+'</span>';
-        allBtns.forEach(b=>{ if(b.querySelector('.qa-opt-text').textContent===q.a) b.classList.add('qa-reveal'); });
+        btn.classList.add('wrong');
+        answersHistory.push(false);
+        elements.feedback.textContent = "❌ Wrong!";
+        elements.feedback.className = 'feedback error';
+
+        allBtns.forEach(b => {
+          if (b.querySelector('.option-text').textContent === q.answer) {
+            b.classList.add('revealed');
+          }
+        });
       }
-      allBtns.forEach(b=>{
-        if(!b.classList.contains('qa-correct')&&!b.classList.contains('qa-wrong')&&!b.classList.contains('qa-reveal'))
-          b.classList.add('qa-dim');
-      });
-      setTimeout(()=>{ current++; loadQuestion(); },1400);
+
+      currentQuestion++;
+      saveGameState();
+      setTimeout(loadQuestion, 1500);
     }
 
-    function timeUp(){
-      locked=true;
-      history.push(false);
-      const q=quiz[current];
-      const allBtns=document.querySelectorAll('.qa-opt');
-      allBtns.forEach(b=>{
-        b.classList.add('qa-locked','qa-dim');
-        if(b.querySelector('.qa-opt-text').textContent===q.a) b.classList.add('qa-reveal');
+    function timeUp() {
+      isLocked = true;
+      answersHistory.push(false);
+
+      const q = quizData[currentQuestion];
+      const allBtns = document.querySelectorAll('.option');
+
+      allBtns.forEach(b => {
+        b.classList.add('locked');
+        b.setAttribute('tabindex', '-1');
+        if (b.querySelector('.option-text').textContent === q.answer) {
+          b.classList.add('revealed');
+        }
       });
-      getEl('qa-feedback').innerHTML='<span style="color:#A32D2D;font-weight:500">Time\'s up!</span> <span style="color:var(--color-text-secondary)">Answer: '+q.a+'</span>';
-      setTimeout(()=>{ current++; loadQuestion(); },1400);
+
+      elements.feedback.textContent = "⏰ Time's up!";
+      elements.feedback.className = 'feedback error';
+      currentQuestion++;
+      saveGameState();
+
+      setTimeout(loadQuestion, 1500);
     }
 
-    function showResult(){
-      clearInterval(timer);
-      getEl('qa-top-bar').style.display='none';
-      getEl('qa-body').style.display='none';
-      const rs=getEl('qa-result-screen');
-      rs.style.display='block';
-      const pct=Math.round((score/quiz.length)*100);
-      let title, sub, iconBg, iconColor, iconPath;
-      if(pct===100){
-        title='Perfect score!'; sub='Outstanding — you got every question right.';
-        iconBg='#EAF3DE'; iconColor='#639922';
-        iconPath='<polyline points="4 8 8 12 14 5" stroke="'+iconColor+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
-      } else if(pct>=60){
-        title='Good job!'; sub='Solid effort. Keep practicing to reach 100%.';
-        iconBg='#EEEDFE'; iconColor='#534AB7';
-        iconPath='<circle cx="9" cy="9" r="5" stroke="'+iconColor+'" stroke-width="2" fill="none"/><line x1="9" y1="6" x2="9" y2="9.5" stroke="'+iconColor+'" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="12" r="0.8" fill="'+iconColor+'"/>';
+    function showResults() {
+      clearInterval(timerInterval);
+      localStorage.removeItem('quizProState');
+
+      document.querySelector('.question-body').style.display = 'none';
+      elements.results.classList.add('show');
+
+      const total = quizData.length;
+      const percent = (score / total) * 100;
+
+      const icon = document.getElementById('resultIcon');
+      const title = document.getElementById('resultTitle');
+      const subtitle = document.getElementById('resultSubtitle');
+      const stats = document.getElementById('statsGrid');
+      const streak = document.getElementById('streak');
+
+      if (percent >= 80) {
+        icon.className = "result-icon result-excellent";
+        icon.textContent = "🏆";
+        title.textContent = "Excellent!";
+      } else if (percent >= 50) {
+        icon.className = "result-icon result-good";
+        icon.textContent = "👍";
+        title.textContent = "Good Job!";
       } else {
-        title='Keep practicing!'; sub="Don't give up — try again to improve your score.";
-        iconBg='#FCEBEB'; iconColor='#E24B4A';
-        iconPath='<line x1="5" y1="5" x2="13" y2="13" stroke="'+iconColor+'" stroke-width="2" stroke-linecap="round"/><line x1="13" y1="5" x2="5" y2="13" stroke="'+iconColor+'" stroke-width="2" stroke-linecap="round"/>';
+        icon.className = "result-icon result-poor";
+        icon.textContent = "😅";
+        title.textContent = "Keep Practicing!";
       }
-      getEl('qa-res-icon').style.background=iconBg;
-      getEl('qa-res-icon').innerHTML='<svg viewBox="0 0 18 18" width="28" height="28" xmlns="http://www.w3.org/2000/svg">'+iconPath+'</svg>';
-      getEl('qa-result-title').textContent=title;
-      getEl('qa-result-sub').textContent=sub;
-      const sb=getEl('qa-streak-bar');
-      sb.innerHTML='';
-      history.forEach(h=>{
-        const d=document.createElement('div');
-        d.className='qa-streak-dot '+(h?'hit':'miss');
-        sb.appendChild(d);
-      });
-      const wrong=quiz.length-score;
-      getEl('qa-stat-grid').innerHTML=`
-        <div class="qa-stat"><div class="qa-stat-val" style="color:#639922">${score}</div><div class="qa-stat-label">Correct</div></div>
-        <div class="qa-stat"><div class="qa-stat-val" style="color:#E24B4A">${wrong}</div><div class="qa-stat-label">Wrong</div></div>
-        <div class="qa-stat"><div class="qa-stat-val">${pct}%</div><div class="qa-stat-label">Accuracy</div></div>
+
+      subtitle.textContent = `You scored ${score} out of ${total} (${percent.toFixed(1)}%)`;
+
+      stats.innerHTML = `
+        <div class="stat" role="img" aria-label="${score} correct answers">
+          <div class="stat-value">${score}</div>
+          <div class="stat-label">Correct</div>
+        </div>
+        <div class="stat" role="img" aria-label="${total - score} wrong answers">
+          <div class="stat-value">${total - score}</div>
+          <div class="stat-label">Wrong</div>
+        </div>
+        <div class="stat" role="img" aria-label="${percent.toFixed(1)}% accuracy">
+          <div class="stat-value">${percent.toFixed(0)}%</div>
+          <div class="stat-label">Accuracy</div>
+        </div>
       `;
-      getEl('qa-score-badge').textContent='Score: '+score;
-      getEl('qa-progress-fill').style.width='100%';
+
+      streak.innerHTML = "";
+      answersHistory.forEach(ans => {
+        const dot = document.createElement("div");
+        dot.className = "streak-dot " + (ans ? "correct" : "wrong");
+        dot.setAttribute('role', 'img');
+        dot.setAttribute('aria-label', ans ? 'correct' : 'wrong');
+        streak.appendChild(dot);
+      });
     }
 
-    function restartQuiz(){
-      current=0; score=0; history=[];
-      getEl('qa-top-bar').style.display='block';
-      getEl('qa-body').style.display='block';
-      getEl('qa-result-screen').style.display='none';
+    function restartQuiz() {
+      localStorage.removeItem('quizProState');
+
+      currentQuestion = 0;
+      score = 0;
+      answersHistory = [];
+      timeLeft = 10;
+      isLocked = false;
+
+      elements.results.classList.remove('show');
+      document.querySelector('.question-body').style.display = 'block';
+
       loadQuestion();
     }
 
-    loadQuestion();
+    function init() {
+      loadTheme();
+      loadGameState();
+      loadQuestion();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key >= '1' && e.key <= '4' && !isLocked) {
+        const index = parseInt(e.key) - 1;
+        const options = document.querySelectorAll('.option');
+        if (options[index]) {
+          selectAnswer(index, options[index]);
+        }
+      }
+    });
+
+    init();
+window.addEventListener("load", () => {
+  const navType = performance.getEntriesByType("navigation")[0].type;
+
+  if (navType !== "reload") {
+    localStorage.removeItem("quizProState");
+  }
+});
   </script>
 </body>
 </html>
